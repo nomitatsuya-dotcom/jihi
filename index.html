@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自費 入金チェック</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-title" content="自費チェック">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#1d1f1c;--mute:#5f625c;--line:#dcdcd6;--plane:#f2f2ed;--red:#bf3926;--redbg:#fbebe7;--warn:#7d5200;--warnbg:#fff3d6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:hidden}
+h1,h2{font-family:"Zen Kaku Gothic New","BIZ UDPGothic",sans-serif;line-height:1.15;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,14px)}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg)}
+.btn.pri{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
+input,select,textarea{min-height:44px;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);width:100%}
+.top{border-bottom:1.5px solid var(--line);padding:18px 0 12px}
+.top .row{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(24px,5vw,34px)}
+.tabs{display:flex;gap:6px}
+.tabs button{min-height:44px;padding:0 14px;border:0;border-bottom:3px solid transparent;background:none;font-weight:700;color:var(--mute)}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--red)}
+.note{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:var(--warnbg);color:var(--warn);font-size:14px}
+.note:empty{display:none}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:16px 0}
+.mon{display:flex;align-items:center;gap:4px}
+.mon b{font-family:"Zen Kaku Gothic New",sans-serif;font-size:24px;min-width:7.5em;text-align:center;white-space:nowrap}
+.mon button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:20px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--bg);font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--plane)}
+.sum div{padding:10px 12px;border-left:1.5px solid var(--line)}.sum div:first-child{border-left:0}
+.sum small{display:block;font-size:13px;color:var(--mute)}
+.sum strong{font-size:22px;white-space:nowrap}
+.sum .bad strong{color:var(--red)}
+@media(max-width:640px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}.sum div{border-left:0;border-top:1.5px solid var(--line)}.sum div:nth-child(-n+2){border-top:0}.sum div:nth-child(2n){border-left:1.5px solid var(--line)}.sum div:last-child{grid-column:1/-1;border-left:0}}
+.list{display:grid;gap:14px;padding:18px 0 40px}
+.card{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.card.done{background:var(--plane)}
+.ch{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.ch h2{font-size:21px}
+.tag{font-size:13px;padding:1px 8px;border-radius:6px;background:var(--plane);border:1px solid var(--line);white-space:nowrap}
+.amt{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);white-space:nowrap}
+.amt input{width:7.5em;min-height:40px;text-align:right}
+.stamps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.st{min-height:76px;border-radius:12px;border:1.5px dashed var(--line);background:var(--bg);display:grid;place-content:center;text-align:center;line-height:1.3;padding:6px}
+.st b{font-size:17px}.st small{font-size:13px;color:var(--mute)}
+.st.on{border:2.5px solid var(--red);background:var(--redbg);color:var(--red)}
+.st.on small{color:var(--red)}
+.st.on b::before{content:"済 ";font-size:13px}
+.enc{margin-top:12px;border-top:1.5px solid var(--line);padding-top:10px}
+.enc h3{margin:0 0 6px;font-size:14px;color:var(--mute)}
+.it{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 10px;border-radius:10px;margin-top:6px}
+.it.r{background:var(--plane)}.it.u{background:var(--warnbg);color:var(--warn)}
+.it .tx{flex:1 1 14em}
+.it label{display:flex;align-items:center;gap:6px;min-height:40px;font-size:14px;white-space:nowrap}
+.it input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--red)}
+.it button{min-height:40px;padding:0 12px;border-radius:8px;border:1.5px solid currentColor;background:transparent;font-size:14px;white-space:nowrap}
+.memo{margin-top:10px}.memo input{min-height:40px}
+.empty{padding:36px 20px;text-align:center;border:1.5px dashed var(--line);border-radius:14px;color:var(--mute)}
+@media(max-width:600px){.amt{margin-left:0;width:100%}.st{min-height:70px}}
+#viewP{padding:20px 0 48px}
+.form{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;align-items:end;padding:16px;border-radius:14px;background:var(--plane)}
+.form label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+.form .w{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;margin-top:20px;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1.5px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:400}
+td button{min-height:40px;padding:0 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);font-size:14px;white-space:nowrap}
+tr.off td{color:var(--mute)}
+@media(max-width:700px){.form{grid-template-columns:1fr 1fr}.form .nm{grid-column:1/-1}}
+@media(max-width:600px){thead{display:none}tbody tr{display:grid;padding-block:10px;border-bottom:1.5px solid var(--line)}td{border:0;padding:3px 0}}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px;z-index:9}
+.dlg[hidden]{display:none}
+.box{background:var(--bg);border-radius:16px;padding:20px;width:min(520px,100%);max-height:90vh;overflow:auto;display:grid;gap:12px}
+.box h2{font-size:20px}.box label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.box .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.box textarea{min-height:220px;line-height:1.7}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+[hidden]{display:none!important}
+.docs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.docs button{min-height:40px;padding:0 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);font-size:14px}
+.it button{white-space:nowrap}
+.me{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.me button{min-height:36px;padding:0 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);font-size:14px}
+.card.late{border:2.5px solid var(--red)}
+.late-tag{font-size:13px;font-weight:700;color:#fff;background:var(--red);padding:1px 8px;border-radius:6px;white-space:nowrap}
+.ugrp{margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--warnbg);color:var(--warn)}
+.ugrp .hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.ugrp .hd .tx{flex:1 1 14em}
+.ugrp .mrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 0 0;font-size:14px}
+.ugrp .mrow span{flex:1}
+.ugrp button{min-height:40px;padding:0 12px;border-radius:8px;border:1.5px solid currentColor;background:transparent;font-size:14px;white-space:nowrap}
+.ugrp label{display:flex;align-items:center;gap:6px;min-height:40px;font-size:14px;white-space:nowrap}
+.ugrp input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--red)}
+.ph{display:flex;gap:8px;flex-wrap:wrap}
+.ph img{width:100%;border-radius:10px;border:1px solid var(--line)}
+.yr{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:16px 0}
+.yr label{display:grid;gap:4px;font-size:13px;color:var(--mute);min-width:10em}
+.yblk{margin:0 0 22px}
+.yblk h3{font-size:18px;margin:0 0 4px;font-family:"Zen Kaku Gothic New",sans-serif}
+.yblk table{margin-top:4px}
+.yblk td.n,.yblk th.n{text-align:right;white-space:nowrap}
+.yblk tfoot td{font-weight:700;border-bottom:0}
+#lock{min-height:80vh;display:grid;place-items:center;padding:20px}
+#lock form{width:min(360px,100%);display:grid;gap:12px;text-align:center}
+#lock input{text-align:center;font-size:24px;letter-spacing:.3em}
+#lockMsg{color:var(--red);min-height:1.6em;font-size:14px}
+</style></head><body>
+
+<section id="lock"><form id="lf">
+  <h1>自費 入金チェック</h1>
+  <p style="margin:0;color:var(--mute);font-size:14px">合言葉を入れてください</p>
+  <input id="pin" type="password" inputmode="numeric" autocomplete="off" aria-label="合言葉">
+  <button class="btn pri" id="lbtn">開く</button>
+  <div id="lockMsg"></div>
+</form></section>
+
+<div id="app" hidden>
+<header class="top"><div class="wrap">
+  <div class="row">
+    <h1>自費 入金チェック</h1>
+    <nav class="tabs"><button id="tabL" aria-selected="true">台帳</button><button id="tabY" aria-selected="false">年間</button><button id="tabP" aria-selected="false">利用者の登録</button></nav>
+  </div>
+  <div class="me" style="margin-top:8px">記録する人:<b id="meName">未設定</b><button id="meBtn">変更</button></div>
+  <div class="note" id="note"></div>
+</div></header>
+
+<main class="wrap" id="viewL">
+  <div class="bar">
+    <div class="mon"><button id="prev" aria-label="前の月">‹</button><b id="monL"></b><button id="next" aria-label="次の月">›</button></div>
+    <div class="chips" id="offF"><button data-o="" aria-pressed="true">全事業所</button><button data-o="YAO" aria-pressed="false">YAO</button><button data-o="天川" aria-pressed="false">天川</button></div>
+  </div>
+  <div class="sum" id="sum"></div>
+  <div class="list" id="list"></div>
+</main>
+
+<section class="wrap" id="viewY" hidden>
+  <div class="yr">
+    <label>年<select id="ySel"></select></label>
+    <label>利用者<select id="yName"></select></label>
+    <button class="btn" id="yCopy">表をコピー</button><span id="yMsg" style="font-size:14px;color:var(--mute)"></span>
+  </div>
+  <div id="yOut"></div>
+</section>
+
+<section class="wrap" id="viewP" hidden>
+  <h2 style="font-size:24px">利用者の登録</h2>
+  <p style="color:var(--mute);font-size:14px;margin:6px 0 14px">台帳に出すのは、開始月から終了月までの方だけです。お名前はイニシャルや利用者番号をおすすめします(同じお名前は登録できません)。</p>
+  <form class="form" id="pf">
+    <label class="nm">お名前<input id="fN" required autocomplete="off"></label>
+    <label>事業所<select id="fO"><option>YAO</option><option>天川</option></select></label>
+    <label>毎月の自費(円)<input id="fA" type="number" inputmode="numeric" min="0" step="1"></label>
+    <label>開始月<input id="fS" type="month"></label>
+    <label class="w">宛名(領収書・請求書用・フルネーム)<input id="fP" autocomplete="off" placeholder="例:山田 太郎"></label>
+    <label class="w">メモ(請求先・支払方法など)<input id="fM" autocomplete="off"></label>
+    <div class="w" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" id="fSave">登録する</button><button class="btn" type="button" id="fCancel" hidden>編集をやめる</button></div>
+  </form>
+  <table><thead><tr><th>お名前</th><th>事業所</th><th>毎月の自費</th><th>期間</th><th>宛名・メモ</th><th></th></tr></thead><tbody id="ptb"></tbody></table>
+</section>
+</div>
+
+<div class="dlg" id="dlg" hidden><div class="box" role="dialog" aria-modal="true" id="box"></div></div>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var yen=function(n){return '¥'+(Number(n)||0).toLocaleString('ja-JP')};
+var pad=function(n){return String(n).padStart(2,'0')};
+var now=new Date();
+var today=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+var thisMonth=today.slice(0,7);
+function addM(m,k){var y=+m.slice(0,4),mo=+m.slice(5)+k;while(mo>12){mo-=12;y++}while(mo<1){mo+=12;y--}return y+'-'+pad(mo)}
+function mLabel(m){return (+m.slice(0,4))+'年'+(+m.slice(5))+'月'}
+function mShort(m){return (+m.slice(5))+'月'}
+function dShort(d){return d?(+d.slice(5,7))+'/'+(+d.slice(8,10)):''}
+var STATION={'YAO':'訪問看護ステーションCLOVER YAO','天川':'訪問看護ステーションCLOVER 天川'};
+
+var S={pin:'',me:'',month:thisMonth<'2026-12'?'2026-12':thisMonth,office:'',patients:[],records:[],editRow:null};
+function store(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}
+function load_(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
+var API='https://script.google.com/macros/s/AKfycbz_a7eCmN77D_9jnx1qcQAg-DN168v3Vdj0hVo7n-GL5Wli0lljSFOVRZQM3SKHK0j5/exec';
+function call(fn){var args=[].slice.call(arguments,1);return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args}),redirect:'follow',credentials:'omit'}).then(function(r){if(!r.ok)throw new Error('通信エラー '+r.status);return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error);return j.data})}
+function note(t){$('#note').textContent=t||''}
+function setData(d){S.patients=d.patients;S.records=d.records;render()}
+function errMsg(e){var m=String(e&&e.message||e);if(m.indexOf('PIN')>=0)return 'PIN';if(m.indexOf('LOCKED')>=0)return 'LOCKED';return m}
+
+/* 書き込みは順番に1件ずつ */
+var chain=Promise.resolve();
+function send(fn,obj,msg){
+  chain=chain.then(function(){note(msg||'保存中…');return call(fn,S.pin,obj).then(function(d){note('');setData(d)}).catch(function(e){note('保存できませんでした。通信状態を確認して、もう一度お試しください。('+errMsg(e)+')');return reload()})});
+  return chain;
+}
+function reload(){return call('getData',S.pin).then(setData).catch(function(e){note('読み込めませんでした。('+errMsg(e)+')')})}
+
+/* 記録する人 */
+S.me=load_('jihiMe');
+function showMe(){$('#meName').textContent=S.me||'未設定'}
+function askMe(then){
+  box.innerHTML='<h2>記録する人の名前</h2><p style="margin:0;font-size:14px;color:var(--mute)">印を付けたときに「誰が・いつ」記録したかを残します。このスマホに覚えさせるので、入れるのは最初の1回だけです。</p><label>名前<input id="mN" autocomplete="off" value="'+esc(S.me)+'"></label><div class="row"><button class="btn" id="mC">やめる</button><button class="btn pri" id="mS">決める</button></div>';
+  dlg.hidden=false;$('#mN').focus();
+  $('#mC').onclick=close;
+  $('#mS').onclick=function(){var v=$('#mN').value.trim();if(!v)return;S.me=v;store('jihiMe',v);showMe();close();if(then)then()};
+}
+function needMe(fn){if(S.me)fn();else askMe(fn)}
+
+/* 合言葉 */
+S.pin=load_('jihiPin');
+function unlock(pin){
+  $('#lockMsg').textContent='確認中…';
+  call('getData',pin).then(function(d){
+    S.pin=pin;store('jihiPin',pin);
+    $('#lock').hidden=true;$('#app').hidden=false;showMe();setData(d);
+    if(!S.me)askMe();
+    setInterval(function(){if(document.visibilityState==='visible'&&$('#dlg').hidden&&!document.activeElement.matches('input,textarea,select'))reload()},60000);
+  }).catch(function(e){
+    var m=errMsg(e);store('jihiPin',null);
+    $('#lockMsg').textContent=m==='PIN'?'合言葉が違います':m==='LOCKED'?'間違いが続いたため、10分ほど開けません':'開けませんでした('+m+')';
+  });
+}
+$('#lf').addEventListener('submit',function(e){e.preventDefault();unlock($('#pin').value.trim())});
+if(S.pin)unlock(S.pin);else $('#pin').focus();
+
+function active(p,m){return (!p.start||p.start<=m)&&(!p.end||m<=p.end)}
+function rec(m,name){for(var i=0;i<S.records.length;i++){var r=S.records[i];if(r.month===m&&r.name===name)return r}return null}
+function isPaid(r){return r.paidAmount!==null&&r.paidAmount!==undefined}
+function priors(name,m){return S.records.filter(function(r){return r.name===name&&r.month&&r.month<m}).sort(function(a,b){return a.month<b.month?-1:1})}
+function unpaidOf(name,m){return priors(name,m).filter(function(x){return x.invoice&&!isPaid(x)})}
+function findP(name){for(var i=0;i<S.patients.length;i++)if(S.patients[i].name===name)return S.patients[i];return {}}
+function byText(s){return s?esc(s):''}
+
+/* ---- 台帳 ---- */
+function render(){
+  $('#monL').textContent=mLabel(S.month);
+  var rows=S.patients.filter(function(p){return active(p,S.month)&&(!S.office||p.office===S.office)}).map(function(p){return {p:p,unp:unpaidOf(p.name,S.month)}});
+  rows.sort(function(a,b){var la=a.unp.length>=2?0:a.unp.length?1:2,lb=b.unp.length>=2?0:b.unp.length?1:2;return la-lb||a.p.name.localeCompare(b.p.name,'ja')});
+  var k=0,inv=0,paid=0,owe=0,rc=0;
+  var html=rows.map(function(row){
+    var p=row.p,unp=row.unp;
+    var r=rec(S.month,p.name)||{};
+    var amount=r.name?r.amount:p.amount;
+    if(r.kanri)k++;if(r.invoice)inv++;if(r.name&&isPaid(r))paid++;
+    if(r.invoice&&!isPaid(r))owe+=Number(amount)||0;
+    var recs=priors(p.name,S.month).filter(function(x){return isPaid(x)&&!x.receipt});
+    var uTotal=0;unp.forEach(function(x){uTotal+=Number(x.amount)||0});
+    rc+=recs.length;owe+=uTotal;
+    var n=esc(p.name);
+    function st(key,label,sub){
+      var on=key==='paid'?(r.name&&isPaid(r)):!!r[key];
+      var by=r[key+'By'];
+      var sm=on?(key==='paid'?dShort(r.paidDate)+' '+yen(r.paidAmount)+' '+esc(r.method||''):'済み'):sub;
+      var extra=key==='kanri'&&r.photos&&r.photos.length?'<small>写真 '+r.photos.length+'枚</small>':'';
+      return '<button class="st'+(on?' on':'')+'" data-a="'+key+'" data-n="'+n+'" aria-pressed="'+!!on+'"><b>'+label+'</b><small>'+sm+'</small>'+extra+(on&&by?'<small>'+byText(by)+'</small>':'')+'</button>';
+    }
+    var encs=recs.map(function(x){return '<div class="it r"><span class="tx">'+mShort(x.month)+'分の領収書('+dShort(x.paidDate)+' 入金 '+yen(x.paidAmount)+')</span><button data-a="doc" data-k="receipt" data-n="'+n+'" data-m="'+x.month+'">領収書を作る</button><label><input type="checkbox" data-a="rc" data-n="'+n+'" data-m="'+x.month+'">同封した</label></div>'}).join('');
+    if(unp.length){
+      var allDun=unp.every(function(x){return x.dun});
+      encs+='<div class="ugrp"><div class="hd"><span class="tx"><b>未入金 '+unp.length+'か月分 合計 '+yen(uTotal)+'</b></span><button data-a="letter" data-n="'+n+'">お願い文</button><label><input type="checkbox" data-a="dunall" data-n="'+n+'" '+(allDun?'checked':'')+'>お願い文を同封した</label></div>'+
+        unp.map(function(x){return '<div class="mrow"><span>'+mShort(x.month)+'分 '+yen(x.amount)+(x.dun?'(お願い文 同封済み)':'')+'</span><button data-a="payold" data-n="'+n+'" data-m="'+x.month+'">入金を記録</button></div>'}).join('')+'</div>';
+    }
+    var all=r.kanri&&r.invoice&&r.name&&isPaid(r)&&!recs.length&&!unp.length;
+    var late=unp.length>=2;
+    return '<article class="card'+(all?' done':'')+(late?' late':'')+'"><div class="ch"><h2>'+n+'</h2><span class="tag">'+esc(p.office)+'</span>'+(late?'<span class="late-tag">未払い '+unp.length+'か月</span>':'')+(p.note?'<span style="font-size:13px;color:var(--mute)">'+esc(p.note)+'</span>':'')+
+      '<label class="amt">'+mShort(S.month)+'の請求額<input type="number" inputmode="numeric" min="0" value="'+esc(amount)+'" data-a="amt" data-n="'+n+'">円</label></div>'+
+      '<div class="stamps">'+st('kanri','管理票','確認・写真')+st('invoice','請求書','送付')+st('paid','入金','受け取り')+'</div>'+
+      '<div class="docs"><button data-a="doc" data-k="invoice" data-n="'+n+'" data-m="'+S.month+'">請求書を作る</button>'+(r.name&&isPaid(r)?'<button data-a="doc" data-k="receipt" data-n="'+n+'" data-m="'+S.month+'">領収書を作る</button>':'')+'</div>'+
+      (encs?'<div class="enc"><h3>'+mShort(S.month)+'の請求書に同封するもの</h3>'+encs+'</div>':'')+
+      '<div class="memo"><input placeholder="メモ(例:次回訪問時に現金で受け取り予定)" value="'+esc(r.memo||'')+'" data-a="memo" data-n="'+n+'" aria-label="メモ"></div></article>';
+  }).join('');
+  var n=rows.length;
+  $('#sum').innerHTML='<div><small>管理票の確認</small><strong>'+k+' / '+n+'</strong></div><div><small>請求書の送付</small><strong>'+inv+' / '+n+'</strong></div><div><small>入金の受け取り</small><strong>'+paid+' / '+n+'</strong></div><div><small>同封待ちの領収書</small><strong>'+rc+'件</strong></div><div class="'+(owe?'bad':'')+'"><small>未入金の合計(前月以前を含む)</small><strong>'+yen(owe)+'</strong></div>';
+  $('#list').innerHTML=html||'<div class="empty">'+mLabel(S.month)+'の対象の方がいません。<br>「利用者の登録」から追加してください。</div>';
+  renderP();renderY();
+}
+
+/* ---- 年間 ---- */
+function renderY(){
+  var years={};years[now.getFullYear()]=1;S.records.forEach(function(r){if(r.month)years[r.month.slice(0,4)]=1});
+  var ys=Object.keys(years).sort().reverse();var cy=$('#ySel').value||String(now.getFullYear());
+  $('#ySel').innerHTML=ys.map(function(y){return '<option'+(y===cy?' selected':'')+'>'+y+'</option>'}).join('');
+  var names={};S.patients.forEach(function(p){names[p.name]=1});S.records.forEach(function(r){names[r.name]=1});
+  var nl=Object.keys(names).sort(function(a,b){return a.localeCompare(b,'ja')});var cn=$('#yName').value;
+  $('#yName').innerHTML='<option value="">全員</option>'+nl.map(function(x){return '<option'+(x===cn?' selected':'')+'>'+esc(x)+'</option>'}).join('');
+  var y=$('#ySel').value,who=$('#yName').value;
+  var target=nl.filter(function(x){return !who||x===who});
+  var out=target.map(function(name){
+    var rs=S.records.filter(function(r){return r.name===name&&r.month&&r.month.slice(0,4)===y}).sort(function(a,b){return a.month<b.month?-1:1});
+    if(!rs.length)return '';
+    var bill=0,got=0;
+    var body=rs.map(function(r){bill+=Number(r.amount)||0;if(isPaid(r))got+=Number(r.paidAmount)||0;
+      return '<tr><td>'+mShort(r.month)+'分</td><td class="n">'+yen(r.amount)+'</td><td>'+(r.paidDate?dShort(r.paidDate):'')+'</td><td class="n">'+(isPaid(r)?yen(r.paidAmount):'')+'</td><td>'+esc(r.method)+'</td><td>'+(isPaid(r)?(r.receipt?'領収書送付済み':'領収書まだ'):(r.invoice?'未入金':'未請求'))+'</td></tr>'}).join('');
+    return '<div class="yblk"><h3>'+esc(name)+'</h3><table><thead><tr><th>月</th><th class="n">請求額</th><th>入金日</th><th class="n">入金額</th><th>受け取り方</th><th>状態</th></tr></thead><tbody>'+body+'</tbody><tfoot><tr><td>合計</td><td class="n">'+yen(bill)+'</td><td></td><td class="n">'+yen(got)+'</td><td colspan="2">'+(bill>got?'差額 '+yen(bill-got):'')+'</td></tr></tfoot></table></div>';
+  }).join('');
+  $('#yOut').innerHTML=out||'<div class="empty">'+esc(y)+'年の記録はまだありません。</div>';
+}
+function yText(){
+  var y=$('#ySel').value,who=$('#yName').value,L=[y+'年 自費の入金一覧'];
+  var names={};S.records.forEach(function(r){if(r.month&&r.month.slice(0,4)===y&&(!who||r.name===who))names[r.name]=1});
+  Object.keys(names).sort(function(a,b){return a.localeCompare(b,'ja')}).forEach(function(name){
+    L.push('','【'+name+'】','月\t請求額\t入金日\t入金額\t受け取り方');var g=0;
+    S.records.filter(function(r){return r.name===name&&r.month.slice(0,4)===y}).sort(function(a,b){return a.month<b.month?-1:1}).forEach(function(r){
+      if(isPaid(r))g+=Number(r.paidAmount)||0;
+      L.push(mShort(r.month)+'分\t'+yen(r.amount)+'\t'+(r.paidDate?dShort(r.paidDate):'')+'\t'+(isPaid(r)?yen(r.paidAmount):'')+'\t'+(r.method||''))});
+    L.push('入金合計\t'+yen(g));
+  });
+  return L.join('\n');
+}
+$('#ySel').onchange=renderY;$('#yName').onchange=renderY;
+$('#yCopy').onclick=function(){
+  var t=document.createElement('textarea');t.value=yText();document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  document.body.removeChild(t);$('#yMsg').textContent=ok?'コピーしました':'コピーできませんでした';
+};
+
+/* ---- 利用者の登録 ---- */
+function renderP(){
+  var list=S.patients.slice().sort(function(a,b){return a.name.localeCompare(b.name,'ja')});
+  $('#ptb').innerHTML=list.map(function(p){var off=p.end&&p.end<thisMonth;
+    return '<tr class="'+(off?'off':'')+'"><td><b>'+esc(p.name)+'</b></td><td>'+esc(p.office)+'</td><td>'+yen(p.amount)+'</td><td>'+(p.start?mLabel(p.start):'')+'〜'+(p.end?mLabel(p.end):'')+'</td><td>'+(p.payee?'宛名:'+esc(p.payee)+(p.note?'<br>':''):'')+esc(p.note||'')+'</td>'+
+    '<td><button data-a="edit" data-r="'+p.row+'">編集</button> '+(p.end?'<button data-a="reopen" data-r="'+p.row+'">再開</button>':'<button data-a="end" data-r="'+p.row+'">今月で終了</button>')+'</td></tr>'}).join('')||'<tr><td colspan="6" style="color:var(--mute)">まだ登録がありません。</td></tr>';
+}
+
+/* その場で画面に反映してから保存 */
+function local(m,name,patch){
+  var r=rec(m,name);var p=findP(name);
+  if(!r){r={month:m,name:name,office:p.office||'',amount:p.amount||0,kanri:false,invoice:false,paidDate:'',paidAmount:null,method:'',receipt:false,dun:false,memo:'',photos:[]};S.records.push(r)}
+  var st=new Date();var tag=(st.getMonth()+1)+'/'+st.getDate()+' '+pad(st.getHours())+':'+pad(st.getMinutes())+' '+S.me;
+  for(var k in patch){r[k]=patch[k];if(k==='kanri'||k==='invoice'||k==='receipt'||k==='dun')r[k+'By']=patch[k]?tag:'';if(k==='paidDate')r.paidBy=patch[k]?tag:''}
+  render();
+  var o={month:m,name:name,office:p.office||r.office,by:S.me};for(var j in patch)o[j]=patch[j];
+  send('saveRecord',o);
+}
+
+var dlg=$('#dlg'),box=$('#box');
+function close(){dlg.hidden=true;box.innerHTML=''}
+dlg.addEventListener('click',function(e){if(e.target===dlg)close()});
+
+function payDialog(m,name){
+  var r=rec(m,name)||{};var p=findP(name);var on=r.name&&isPaid(r);
+  var amt=on?r.paidAmount:(r.name?r.amount:p.amount);
+  box.innerHTML='<h2>'+esc(name)+'さん '+mShort(m)+'分の入金</h2><div class="g2"><label>受け取った日<input type="date" id="dD" value="'+esc(r.paidDate||today)+'"></label><label>金額(円)<input type="number" inputmode="numeric" id="dA" value="'+esc(amt)+'"></label></div>'+
+    '<label>受け取り方<select id="dM">'+['現金(訪問時)','振込','口座振替','その他'].map(function(o){return '<option'+(o===r.method?' selected':'')+'>'+o+'</option>'}).join('')+'</select></label>'+
+    '<div id="dE" style="color:var(--red);font-size:14px"></div><div class="row">'+(on?'<button class="btn" id="dX">入金を取り消す</button>':'')+'<button class="btn" id="dC">やめる</button><button class="btn pri" id="dS">記録する</button></div>';
+  dlg.hidden=false;
+  $('#dC').onclick=close;
+  $('#dS').onclick=function(){var a=Number($('#dA').value);if(!$('#dA').value||!(a>0)){$('#dE').textContent='金額を入れてください';return}local(m,name,{paidDate:$('#dD').value||today,paidAmount:a,method:$('#dM').value});close()};
+  if(on)$('#dX').onclick=function(){local(m,name,{paidDate:'',paidAmount:null,method:''});close()};
+}
+
+/* 管理票:写真を撮る/写真なしで済にする */
+function resize(file){return new Promise(function(res,rej){var u=URL.createObjectURL(file);var img=new Image();img.onload=function(){var s=Math.min(1,1600/Math.max(img.width,img.height));var c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',0.82))};img.onerror=function(){rej(new Error('画像を読み込めませんでした'))};img.src=u})}
+function kanriDialog(name){
+  var m=S.month;var r=rec(m,name)||{};var ph=r.photos||[];
+  box.innerHTML='<h2>'+esc(name)+'さん '+mShort(m)+'の管理票</h2>'+
+    '<p style="margin:0;font-size:14px;color:var(--mute)">最新の記載まで確認して、写真を撮ってください。写真を保存すると「済」になります。</p>'+
+    '<label class="btn pri" style="display:grid;place-items:center;color:#fff;font-size:16px;cursor:pointer">写真を撮る・選ぶ<input type="file" id="kF" accept="image/*" capture="environment" style="display:none"></label>'+
+    '<div id="kM" style="font-size:14px;color:var(--mute)"></div>'+
+    (ph.length?'<div><b style="font-size:14px">保存した写真('+ph.length+'枚)</b><div class="ph" id="kP">'+ph.map(function(id,i){return '<button class="btn" data-ph="'+esc(id)+'">'+(i+1)+'枚目を見る</button>'}).join('')+'</div><div id="kV"></div></div>':'')+
+    '<div class="row">'+(r.kanri?'<button class="btn" id="kX">「済」を取り消す</button>':'<button class="btn" id="kN">写真なしで済にする</button>')+'<button class="btn" id="kC">閉じる</button></div>';
+  dlg.hidden=false;
+  $('#kC').onclick=close;
+  if($('#kN'))$('#kN').onclick=function(){local(m,name,{kanri:true});close()};
+  if($('#kX'))$('#kX').onclick=function(){local(m,name,{kanri:false});close()};
+  if($('#kP'))$('#kP').onclick=function(e){var b=e.target.closest('button[data-ph]');if(!b)return;$('#kV').textContent='読み込み中…';
+    call('getPhoto',S.pin,b.dataset.ph).then(function(src){$('#kV').innerHTML='';var im=document.createElement('img');im.src=src;im.alt='管理票の写真';im.style.cssText='width:100%;border-radius:10px;margin-top:8px';$('#kV').appendChild(im)}).catch(function(e){$('#kV').textContent='写真を開けませんでした('+errMsg(e)+')'})};
+  $('#kF').onchange=function(){var f=this.files&&this.files[0];if(!f)return;$('#kM').textContent='写真を保存しています…(画面を閉じずにお待ちください)';
+    resize(f).then(function(d){var p=findP(name);return call('uploadPhoto',S.pin,{month:m,name:name,office:p.office,by:S.me,dataUrl:d})})
+      .then(function(d){setData(d);close();note('管理票の写真を保存しました')})
+      .catch(function(e){$('#kM').textContent='保存できませんでした('+errMsg(e)+')'})};
+}
+
+function docDialog(kind,m,name){
+  var p=findP(name);var label=kind==='receipt'?'領収書':'請求書';
+  box.innerHTML='<h2>'+esc(name)+'さん '+mShort(m)+'分の'+label+'</h2>'+
+    '<label>宛名(様は自動で付きます)<input id="xP" autocomplete="off" value="'+esc(p.payee||'')+'" placeholder="例:山田 太郎"></label>'+
+    '<label style="display:flex;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" id="xS" style="width:22px;height:22px;min-height:0" '+(p.payee?'':'checked')+'>この宛名を次回も使う</label>'+
+    '<div id="xM" style="font-size:14px;color:var(--mute)"></div><div id="xO"></div>'+
+    '<div class="row"><button class="btn" id="xC">閉じる</button><button class="btn pri" id="xG">'+label+'を作る</button></div>';
+  dlg.hidden=false;
+  $('#xC').onclick=close;
+  $('#xG').onclick=function(){
+    var payee=$('#xP').value.trim();if(!payee){$('#xM').textContent='宛名を入れてください';return}
+    $('#xM').textContent=label+'を作っています…';$('#xG').disabled=true;
+    call('makeDoc',S.pin,{kind:kind,month:m,name:name,payee:payee,savePayee:$('#xS').checked}).then(function(res){
+      S.patients=res.patients;
+      var bin=atob(res.data),u8=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+      var url=URL.createObjectURL(new Blob([u8],{type:'application/pdf'}));
+      $('#xM').textContent='できました。ドライブの「自費 入金チェック 請求書・領収書」フォルダにも保存しました。';
+      var o=$('#xO');o.innerHTML='';
+      var a=document.createElement('a');a.href=url;a.download=res.name;a.target='_blank';a.className='btn pri';a.style.cssText='display:grid;place-items:center;text-decoration:none;color:#fff;margin-bottom:10px';a.textContent='PDFを開く・保存する';o.appendChild(a);
+      var f=document.createElement('iframe');f.setAttribute('sandbox','');f.srcdoc=res.html;f.title=label+'の見本';f.style.cssText='width:100%;height:420px;border:1px solid var(--line);border-radius:10px;background:#fff';o.appendChild(f);
+      $('#xG').disabled=false;$('#xG').textContent='作り直す';
+    }).catch(function(e){$('#xM').textContent='作れませんでした('+errMsg(e)+')';$('#xG').disabled=false});
+  };
+}
+
+function letterDialog(name){
+  var unp=unpaidOf(name,S.month);var p=findP(name);var total=0;
+  var lines=unp.map(function(x){total+=Number(x.amount)||0;return '・'+mLabel(x.month)+'分 '+yen(x.amount)}).join('\n');
+  var txt=name+' 様\n\nいつも大変お世話になっております。\n下記のご利用料(自己負担分)のお支払いが、まだ確認できておりません。\n\n'+lines+'\n'+(unp.length>1?'合計 '+yen(total)+'\n':'')+'\nお手数をおかけいたしますが、'+mLabel(S.month)+'分とあわせてお支払いいただけますよう、よろしくお願いいたします。\n\nなお、行き違いでお支払いいただいている場合は、何卒ご容赦ください。\nご不明な点がございましたら、お気軽にお問い合わせください。\n\n'+(STATION[p.office]||'訪問看護ステーションCLOVER');
+  box.innerHTML='<h2>未払いのお願い文</h2><label>必要に応じて直してからコピーしてください<textarea id="lT"></textarea></label><div class="row"><span id="lM" style="margin-right:auto;font-size:14px;color:var(--mute)"></span><button class="btn" id="lC">閉じる</button><button class="btn pri" id="lK">コピー</button></div>';
+  $('#lT').value=txt;dlg.hidden=false;
+  $('#lC').onclick=close;
+  $('#lK').onclick=function(){var t=$('#lT');t.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}$('#lM').textContent=ok?'コピーしました':'選択しました。長押しでコピーしてください'};
+}
+
+$('#list').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-a]');if(!b)return;
+  var a=b.dataset.a,name=b.dataset.n;
+  if(a==='letter')return letterDialog(name);
+  if(a==='doc')return docDialog(b.dataset.k,b.dataset.m,name);
+  needMe(function(){
+    if(a==='payold')return payDialog(b.dataset.m,name);
+    if(a==='paid')return payDialog(S.month,name);
+    if(a==='kanri')return kanriDialog(name);
+    var r=rec(S.month,name)||{};var o={};o[a]=!r[a];local(S.month,name,o);
+  });
+});
+$('#list').addEventListener('change',function(e){
+  var t=e.target,a=t.dataset.a,name=t.dataset.n;if(!a)return;
+  if(!S.me){t.checked=!t.checked;return askMe()}
+  if(a==='rc')return local(t.dataset.m,name,{receipt:t.checked});
+  if(a==='dunall'){var on=t.checked;var list=unpaidOf(name,S.month).map(function(x){x.dun=on;return {month:x.month,name:name,office:x.office,dun:on,by:S.me}});render();return send('saveRecords',list)}
+  var r=rec(S.month,name);var p=findP(name);
+  if(a==='amt'){var v=Number(t.value)||0;if(v!==(r?r.amount:p.amount))local(S.month,name,{amount:v})}
+  if(a==='memo'){var m=t.value.trim();if(m!==(r&&r.memo||''))local(S.month,name,{memo:m})}
+});
+$('#meBtn').onclick=function(){askMe()};
+
+/* 利用者の登録 */
+$('#fS').value=S.month;
+function resetForm(){S.editRow=null;$('#pf').reset();$('#fS').value=S.month;$('#fSave').textContent='登録する';$('#fCancel').hidden=true}
+$('#fCancel').onclick=resetForm;
+$('#pf').addEventListener('submit',function(e){
+  e.preventDefault();var name=$('#fN').value.trim();if(!name)return;
+  var dup=S.patients.some(function(p){return p.name===name&&p.row!==S.editRow});
+  if(dup){note('同じお名前がすでに登録されています。イニシャルに番号を付けるなどして区別してください。');return}
+  var cur=S.editRow?S.patients.filter(function(p){return p.row===S.editRow})[0]:{};
+  var o={row:S.editRow,name:name,office:$('#fO').value,amount:Number($('#fA').value)||0,start:$('#fS').value||S.month,end:cur.end||'',note:$('#fM').value.trim(),payee:$('#fP').value.trim()};
+  if(!S.editRow)S.patients.push(o);else for(var k in o)cur[k]=o[k];
+  resetForm();render();send('savePatient',o);
+});
+$('#ptb').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-a]');if(!b)return;
+  var row=Number(b.dataset.r),p=S.patients.filter(function(x){return x.row===row})[0];if(!p)return;
+  if(b.dataset.a==='edit'){S.editRow=row;$('#fN').value=p.name;$('#fO').value=p.office||'YAO';$('#fA').value=p.amount||'';$('#fS').value=p.start||'';$('#fM').value=p.note||'';$('#fP').value=p.payee||'';$('#fSave').textContent='変更を保存';$('#fCancel').hidden=false;$('#fN').focus();return}
+  p.end=b.dataset.a==='end'?thisMonth:'';render();send('savePatient',p);
+});
+
+function view(v){['L','Y','P'].forEach(function(x){$('#view'+x).hidden=x!==v;$('#tab'+x).setAttribute('aria-selected',x===v)})}
+$('#tabL').onclick=function(){view('L')};$('#tabY').onclick=function(){view('Y')};$('#tabP').onclick=function(){view('P')};
+$('#prev').onclick=function(){S.month=addM(S.month,-1);render()};
+$('#next').onclick=function(){S.month=addM(S.month,1);render()};
+$('#offF').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.office=b.dataset.o;[].forEach.call($('#offF').children,function(x){x.setAttribute('aria-pressed',x===b)});render()});
+})();
+</script>
+</body></html>
